@@ -1,0 +1,24 @@
+# One command: docker compose up --build   (frontend :5173, API :8000, Postgres+pgvector :5432)
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: { POSTGRES_PASSWORD: align, POSTGRES_USER: align, POSTGRES_DB: align }
+    volumes:
+      - ./supabase/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U align"], interval: 3s, retries: 20 }
+  backend:
+    build: ./backend
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql://align:align@db:5432/align
+      FRONTEND_URL: http://localhost:5173
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+  frontend:
+    build: ./frontend
+    environment: { VITE_API_URL: http://localhost:8000 }
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  pgdata:

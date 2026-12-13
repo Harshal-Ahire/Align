@@ -1,0 +1,37 @@
+{
+  "id": "support-backlog",
+  "title": "Support Backlog Sync",
+  "date": "2026-12-09",
+  "attendees": [
+    "priya@acme.com",
+    "tom@acme.com",
+    "jin@acme.com"
+  ],
+  "transcript": "[00:00] Priya Nair: Quick sync on the support backlog. Last week I already emailed the vendor, so that part is done.\n[00:02] Tom Becker: We should really clean up the macros at some point.\n[00:03] Priya Nair: Tom, can you own that?\n[00:04] Tom Becker: Yes, I'll audit the support macros by next Friday.\n[00:06] Priya Nair: I will draft the escalation policy and circulate it on Monday.\n[00:08] Jin Park: He said he'd handle the refunds spreadsheet, right?\n[00:09] Tom Becker: No, I never said that. I'll take a look at it though, by end of week.\n[00:11] Jin Park: Okay then I'll prepare the weekly ticket report by Thursday.\n[00:12] Priya Nair: Perfect. We could consider a new helpdesk tool next quarter.",
+  "gold": [
+    {
+      "task": "Audit the support macros",
+      "owner": "Tom Becker",
+      "deadline": "2026-12-18",
+      "quote": "Yes, I'll audit the support macros by next Friday."
+    },
+    {
+      "task": "Draft and circulate the escalation policy",
+      "owner": "Priya Nair",
+      "deadline": "2026-12-14",
+      "quote": "I will draft the escalation policy and circulate it on Monday."
+    },
+    {
+      "task": "Look at the refunds spreadsheet",
+      "owner": "Tom Becker",
+      "deadline": "2026-12-11",
+      "quote": "I'll take a look at it though, by end of week."
+    },
+    {
+      "task": "Prepare the weekly ticket report",
+      "owner": "Jin Park",
+      "deadline": "2026-12-10",
+      "quote": "Okay then I'll prepare the weekly ticket report by Thursday."
+    }
+  ]
+}

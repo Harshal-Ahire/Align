@@ -1,0 +1,13 @@
+{
+  "min_precision": 0.8,
+  "min_recall": 0.75,
+  "max_hallucination_rate": 0.05,
+  "min_owner_accuracy": 0.85,
+  "min_deadline_accuracy": 0.75,
+  "regression_tolerance": {
+    "precision": 0.02,
+    "recall": 0.03,
+    "hallucination_rate": 0.01,
+    "owner_accuracy": 0.03
+  }
+}

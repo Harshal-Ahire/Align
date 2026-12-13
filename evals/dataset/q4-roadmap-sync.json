@@ -1,0 +1,38 @@
+{
+  "id": "q4-roadmap-sync",
+  "title": "Q4 Product Roadmap Sync",
+  "date": "2026-12-14",
+  "attendees": [
+    "sarah@acme.com",
+    "alex@acme.com",
+    "elena@acme.com",
+    "marcus@acme.com"
+  ],
+  "transcript": "[00:01] Sarah Chen: Thanks all. First topic is API rate limits, and we need the spec locked by Friday.\n[00:03] Alex Rivera: I'll finalize the rate-limiting spec by Friday and share it in the channel.\n[00:05] Sarah Chen: Great. Alex, the Acme stakeholders are waiting on the onboarding prototypes.\n[00:06] Alex Rivera: I will send the updated onboarding prototypes to Acme by Tuesday.\n[00:09] Elena Rostova: Should we move the database migration before the holiday freeze?\n[00:10] Sarah Chen: Yes, we decided the migration happens on December 18.\n[00:11] Elena Rostova: Okay, I'll book the migration sync for December 18 and invite platform engineering.\n[00:14] Marcus Vance: Someone should probably look at the Q1 security audit scope.\n[00:15] Sarah Chen: Agreed, but nobody has time this week.\n[00:17] Marcus Vance: Maybe we could hire a contractor for the audit? Just a thought.\n[00:19] Sarah Chen: Let's park that. I'll write up the recap notes tomorrow.",
+  "gold": [
+    {
+      "task": "Finalize the API rate-limiting spec",
+      "owner": "Alex Rivera",
+      "deadline": "2026-12-18",
+      "quote": "I'll finalize the rate-limiting spec by Friday and share it in the channel."
+    },
+    {
+      "task": "Send the updated onboarding prototypes to Acme",
+      "owner": "Alex Rivera",
+      "deadline": "2026-12-15",
+      "quote": "I will send the updated onboarding prototypes to Acme by Tuesday."
+    },
+    {
+      "task": "Book the database migration sync for December 18",
+      "owner": "Elena Rostova",
+      "deadline": null,
+      "quote": "I'll book the migration sync for December 18 and invite platform engineering."
+    },
+    {
+      "task": "Write up the recap notes",
+      "owner": "Sarah Chen",
+      "deadline": "2026-12-15",
+      "quote": "I'll write up the recap notes tomorrow."
+    }
+  ]
+}

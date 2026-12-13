@@ -2,7 +2,6 @@
 
 **Turn a meeting transcript into verified action items and follow-up emails. Nothing is sent until a human approves it.**
 
-Live demo: `<your Vercel URL>` · API: `<your Render URL>`
 
 Most meeting-notes AI tools produce confident action items that nobody checked. Align treats model output as a claim that must be proven: every task carries a verbatim quote from the transcript, an independent verifier checks it, and a human approves before any side effect.
 

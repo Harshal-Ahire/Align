@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: align-api
@@ -7,18 +8,51 @@ services:
     plan: free
     healthCheckPath: /health
     envVars:
-      - { key: APP_ENV, value: prod }
-      - { key: DATABASE_URL, sync: false }
-      - { key: SUPABASE_URL, sync: false }
-      - { key: SUPABASE_JWT_SECRET, sync: false }
-      - { key: ENCRYPTION_KEY, sync: false }
-      - { key: GEMINI_API_KEY, sync: false }
-      - { key: GROQ_API_KEY, sync: false }
-      - { key: GOOGLE_CLIENT_ID, sync: false }
-      - { key: GOOGLE_CLIENT_SECRET, sync: false }
-      - { key: GOOGLE_REDIRECT_URI, sync: false }
-      - { key: LANGFUSE_PUBLIC_KEY, sync: false }
-      - { key: LANGFUSE_SECRET_KEY, sync: false }
-      - { key: FRONTEND_URL, sync: false }
-      - { key: CORS_ORIGINS, sync: false }
-      - { key: DIGEST_SECRET, sync: false }
+      - key: APP_ENV
+        value: prod
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      - key: LANGFUSE_PUBLIC_KEY
+        sync: false
+      - key: LANGFUSE_SECRET_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DIGEST_SECRET
+        sync: false
+
+  - type: web
+    name: align-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false

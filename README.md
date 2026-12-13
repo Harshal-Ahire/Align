@@ -2,6 +2,7 @@
 
 **Turn a meeting transcript into verified action items and follow-up emails. Nothing is sent until a human approves it.**
 
+Live demo: `<your Render URL>`
 
 Most meeting-notes AI tools produce confident action items that nobody checked. Align treats model output as a claim that must be proven: every task carries a verbatim quote from the transcript, an independent verifier checks it, and a human approves before any side effect.
 
@@ -22,7 +23,7 @@ ingest → extract → verify ──┬─ repairable items → back to extract 
 ## Architecture
 
 **Agents (LangGraph state machine)**
-- **Extractor:** emits Pydantic-validated JSON with a verbatim quote per item, chunks long transcripts, merges and de-duplicates, and resolves "by Tuesday" into real dates.
+- **Extractor:** emits Pydantic-validated JSON with a verbatim quote per item. It chunks long transcripts, merges and de-duplicates items and resolves "by Tuesday" into real dates.
 - **Verifier:** checks each item against a span in the transcript (deterministic grounding, then an LLM judge). Unsupported items are dropped. Repairable items loop back to the extractor with a critique, capped at 3 iterations.
 - **Action agent:** drafts the recap email and prepares Gmail, Calendar and Trello actions.
 - **Human-in-the-loop interrupt:** the graph pauses before `execute`, so no side effect runs without approval.
@@ -52,7 +53,7 @@ ingest → extract → verify ──┬─ repairable items → back to extract 
 | Frontend | React 18, Vite, Tailwind, React Router |
 | Observability | Langfuse |
 | Quality | pytest, GitHub Actions, eval harness |
-| Hosting | Render (API), Vercel (UI), Supabase (database) |
+| Hosting | Render (API and UI), Supabase (database) |
 
 ## Evaluation harness
 
@@ -61,15 +62,6 @@ A labeled set of transcripts with gold action items, owners and deadlines. The h
 - Fuzzy matching on task text, with an LLM judge for borderline pairs, defines true positives.
 - Failure means a hallucinated item or a wrong owner.
 - It runs in CI on every prompt, model or graph change and blocks merges that regress.
-
-| Metric | Verifier off | Verifier on |
-|---|---|---|
-| Precision | – | – |
-| Recall | – | – |
-| Owner accuracy | – | – |
-| Hallucination rate | – | – |
-| Cost per run | – | – |
-| p95 latency | – | – |
 
 ## Key design decisions
 
